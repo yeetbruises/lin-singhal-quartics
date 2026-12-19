@@ -16,7 +16,7 @@ Status: a partial result. It settles the cases listed below; the conjecture rema
 
 For $m \le r \le N = \binom{m+d}{d}$, let $u_r(d,m)$ be the largest number of points of a finite intersection $V(F_1,\ldots,F_r) \subseteq \mathbb P^m$ of $r$ linearly independent forms of degree $d$. Lin and Singhal ([arXiv:2507.05732](https://arxiv.org/abs/2507.05732), Conjecture 1.6) conjectured that $u_r(d,m) = H'_{r-(m-1)}(d,m)$, an explicit number read off from lexicographically ordered exponent tuples.
 
-Equivalently (Lemma 1.2 of the paper), $u_r(d,m) = t_{N-r}$, where $t_0 < t_1 < \cdots$ are the integers below $d^m$ whose $m$ base-$d$ digits sum to at most $d$, and $t_{N-m} = d^m$.
+Equivalently (Lemma 1.2 of the paper), $u_r(d,m) = t_{N-r}$, where $t_0 < t_1 < \cdots$ are the integers below $d^m$ whose $m$ digits in base $d$ sum to at most $d$, and $t_{N-m} = d^m$.
 
 ## Main result
 
@@ -36,7 +36,7 @@ For example, four independent quartics with finitely many common zeros share at 
 
 ## How the proof works
 
-1. **Reduction** (Section 2). The bound follows from the inequality $\Sigma_d(A) \ge c(\ell(A))$ for graded Artinian algebras $A = k[x_1,\ldots,x_m]/J$ whose degree-$d$ component $J_d$ has no base points.
+1. **Reduction** (Section 2). The bound follows from the inequality $\Sigma_d(A) \ge c(\ell(A))$ for graded Artinian algebras $A = k[x_1,\ldots,x_m]/J$ whose component $J_d$ of degree $d$ has no base points.
 2. **Rules** (Section 3). Every such Hilbert function obeys a list of rules, proved in every characteristic: Macaulay growth sharpened by Gotzmann persistence and base-point-freeness, mixed complete intersections, Gorenstein linkage of $A$ and of its truncations, a sectional lemma, a Veronese splitting for quadrics, and a least-counterexample rule.
 3. **Certificate** (Section 4). Only finitely many candidate Hilbert functions remain, and each is checked:
 
