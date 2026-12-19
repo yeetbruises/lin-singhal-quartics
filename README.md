@@ -8,7 +8,7 @@ This repository holds the paper, the Lean 4 formalization and an independent ver
 
 - **Paper:** [`paper/lin-singhal-quartics.pdf`](paper/lin-singhal-quartics.pdf) (LaTeX source: [`paper/lin-singhal-quartics.tex`](paper/lin-singhal-quartics.tex))
 - **On isitsolved.com:** [iis:2612.01655](https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces), filed under the problem [IIS-L-23207](https://isitsolved.com/longlist/IIS-L-23207) (*Largest zero-dimensional intersection of r degree d hypersurfaces*)
-- **Lean build receipt on isitsolved.com:** [5b98075d76b2](https://isitsolved.com/lean/receipts/5b98075d76b2)
+- **Lean build receipt on isitsolved.com:** [5b98075d76b2](https://isitsolved.com/lean/receipts/5b98075d76b2), verdict ACCEPTED: an independent node built the project from source and found no `sorry`, no `native_decide` and no axioms beyond `propext`, `Classical.choice` and `Quot.sound` in the main theorems
 
 Status: a partial result. It settles the cases listed below; the conjecture remains open in general. The paper has not yet been independently reviewed.
 
