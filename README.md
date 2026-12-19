@@ -52,7 +52,7 @@ For example, four independent quartics with finitely many common zeros share at 
 [`lean/`](lean/) is a Lean 4 project: Lean 4.24.0, core library only, no Mathlib.
 
 - Main theorems, in [`lean/LinSinghal/Main.lean`](lean/LinSinghal/Main.lean): `LS.main34`, `LS.main33`, `LS.main42`, `LS.main52`.
-- Also proved: `LS.chk_of_P` (soundness of the test), `LS.bound_of_cert` and `LS.bound_of_cert_mc` (the certificate principle), `LS.mem_seqs` (completeness of the enumeration) and `LS.extraV_ok` (the Veronese rule for $(5,2)$).
+- Also proved: `LS.chk_of_P` (soundness of the test), `LS.bound_of_cert` and `LS.bound_of_cert_mc` (the certificate principle), `LS.mem_seqs` (completeness of the enumeration) and `LS.extraV_ok` (the Veronese rule, used for the case (5,2)).
 - The finite computations are checked by `decide +kernel`, which evaluates them in the trusted kernel: no `native_decide` and no compiled code. `#print axioms` ([`lean/LinSinghal/Audit.lean`](lean/LinSinghal/Audit.lean)) reports only `propext`, `Classical.choice` and `Quot.sound`.
 - **Scope.** The algebraic lemmas of Section 3 enter these theorems as hypotheses (the structures `Facts` and `VFacts`) and are proved in the paper. The reduction to Artinian algebras and the construction of intersections that attain the bound (Propositions 2.2 and 2.5) are also proved in the paper, not in Lean.
 
@@ -65,7 +65,7 @@ A from-scratch build log, with the `#print axioms` output, is in [`lean/lean-bui
 
 ## Independent check
 
-[`verify/verify.py`](verify/verify.py) (Python 3, standard library only, exact integer arithmetic) re-implements every rule independently of the Lean code. It repeats the four certificates, tests the rules on every monomial ideal of the class, checks $H'_{r-(m-1)}(d,m) = t_{N-r}$, and checks attainment on explicit grids of points over $\mathbb F_3$ and $\mathbb F_5$. Its output is in [`verify/verify_output.txt`](verify/verify_output.txt).
+[`verify/verify.py`](verify/verify.py) (Python 3, standard library only, exact integer arithmetic) re-implements every rule independently of the Lean code. It repeats the four certificates, tests the rules on every monomial ideal of the class, checks the identity $`H'_{r-(m-1)}(d,m) = t_{N-r}`$, and checks attainment on explicit grids of points over $\mathbb F_3$ and $\mathbb F_5$. Its output is in [`verify/verify_output.txt`](verify/verify_output.txt).
 
 ```sh
 python3 verify/verify.py
