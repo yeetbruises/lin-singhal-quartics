@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper as below."
+title: "The Lin–Singhal conjecture holds for quartic surfaces in P^3, in every characteristic"
+type: software
+authors:
+  - family-names: Saraf
+    given-names: Vineet
+abstract: >-
+  Paper, Lean 4 formalization and independent verification script proving the
+  Lin–Singhal conjecture on the largest zero-dimensional intersection of r
+  degree-d hypersurfaces for (m,d) = (3,4), (3,3), (4,2), (5,2), over every
+  algebraically closed field. Developed with Claude (Anthropic), building on an
+  earlier draft produced with OpenAI Codex.
+date-released: "2026-12-19"
+license: CC-BY-4.0
+url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
+repository-code: "https://github.com/yeetbruises/lin-singhal-quartics"
+identifiers:
+  - type: url
+    value: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
+    description: "The paper on isitsolved.com (iis:2612.01655)"
+keywords:
+  - Lin–Singhal conjecture
+  - hypersurface intersections
+  - Hilbert functions
+  - Artinian algebras
+  - Gorenstein linkage
+  - Eisenbud–Green–Harris conjecture
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "The Lin–Singhal conjecture holds for quartic surfaces in P^3, in every characteristic"
+  authors:
+    - family-names: Saraf
+      given-names: Vineet
+  year: 2026
+  month: 12
+  publisher:
+    name: isitsolved.com
+  url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
+  notes: "Preprint iis:2612.01655 on isitsolved.com. Developed with Claude (Anthropic)."
+references:
+  - type: article
+    title: "Largest zero-dimensional intersection of r degree d hypersurfaces"
+    authors:
+      - family-names: Lin
+        given-names: Y.
+      - family-names: Singhal
+        given-names: D.
+    year: 2025
+    url: "https://arxiv.org/abs/2507.05732"
+  - type: article
+    title: "Artinian reduction applied to the Largest Intersection Problem"
+    authors:
+      - family-names: Lin
+        given-names: Y.
+    year: 2026
+    url: "https://arxiv.org/abs/2611.01273"
+  - type: article
+    title: "A k-dimensional version of the Largest Intersection Problem"
+    authors:
+      - family-names: Lin
+        given-names: Y.
+    year: 2026
+    url: "https://arxiv.org/abs/2608.17771"

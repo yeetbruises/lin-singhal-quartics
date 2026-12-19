@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The paper (paper/), its LaTeX source, the Lean 4 project (lean/) and the
+verification script (verify/) in this repository were first published on
+isitsolved.com as iis:2612.01655 under the Creative Commons Attribution 4.0
+International license, and they are distributed here under the same license.
+
+You may share and adapt this material for any purpose, provided you give
+appropriate credit, provide a link to the license, and indicate if changes
+were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution:
+  Vineet Saraf, "The Lin–Singhal conjecture holds for quartic surfaces in P^3,
+  in every characteristic", isitsolved.com, iis:2612.01655, 2026.
+  https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces
+  Developed with Claude (Anthropic).
