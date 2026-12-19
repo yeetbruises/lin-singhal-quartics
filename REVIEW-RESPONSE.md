@@ -154,3 +154,4 @@ All checks were run on 19 December 2026 on a 4-core Linux machine with Lean 4.24
 | The audit's own scripts | `quartic_audit.py` and `check_monomial_models.py` from the audit bundle | outputs identical to the auditor's logs: 8,850/949/5/0 for `(3,4)`; model sizes `[1,4,27,807]` with 9,322 guarded links |
 | Paper | `pdflatex`, three passes, in a fresh clone | 16 pages, no undefined references, no warnings |
 | Numbers in the paper | independent recomputation of every printed count and table | all agree |
+| Independent build | Lean receipt [`ebf038fe76ae`](https://isitsolved.com/lean/receipts/ebf038fe76ae) on isitsolved.com, built from the release's `lean/` zip | ACCEPTED: built from source in 1,016 s; the 15 listed theorems use no `sorry`, no `native_decide` and no axioms beyond the standard three |

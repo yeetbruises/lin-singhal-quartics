@@ -19,12 +19,12 @@ abstract: >-
   the proof here does not use them.
 date-released: "2026-12-19"
 license: CC-BY-4.0
-url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
+url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces"
 repository-code: "https://github.com/yeetbruises/lin-singhal-quartics"
 identifiers:
   - type: url
-    value: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
-    description: "The paper on isitsolved.com (iis:2612.01655); this address shows the newest version"
+    value: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces"
+    description: "The paper on isitsolved.com (iis:2612.01655); this address shows the newest version (v2)"
 keywords:
   - Lin–Singhal conjecture
   - hypersurface intersections
@@ -43,7 +43,7 @@ preferred-citation:
   month: 12
   publisher:
     name: isitsolved.com
-  url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
+  url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces"
   notes: "Preprint iis:2612.01655 on isitsolved.com, version 2. Developed with Claude (Anthropic); version 1 audited by OpenAI Codex (iis:2612.01656)."
 references:
   - type: article

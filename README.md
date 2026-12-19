@@ -9,8 +9,8 @@ This repository contains a direct, characteristic-free computational proof of th
 The argument is independent of the recent proposed proofs of the Eisenbud–Green–Harris conjecture. It makes no claim of priority.
 
 - **Paper:** [`paper/lin-singhal-quartics.pdf`](paper/lin-singhal-quartics.pdf) (LaTeX source: [`paper/lin-singhal-quartics.tex`](paper/lin-singhal-quartics.tex))
-- **On isitsolved.com:** [iis:2612.01655](https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces), filed under the problem [IIS-L-23207](https://isitsolved.com/longlist/IIS-L-23207) (*Largest zero-dimensional intersection of r degree d hypersurfaces*)
-- **Version 2** answers the [audit of version 1](https://isitsolved.com/journal/2612.01656/review-of-iis-2612-01655-quartic-counts-confirmed-lean) (iis:2612.01656). The audit confirmed the counts, found that the Lean hypotheses of `LS.main34` were vacuous, and pointed out a published result implying the bound for four quartics. [`REVIEW-RESPONSE.md`](REVIEW-RESPONSE.md) lists every criticism, its resolution and the evidence. The [build receipt of version 1](https://isitsolved.com/lean/receipts/5b98075d76b2) covers the version-1 sources only.
+- **On isitsolved.com:** [iis:2612.01655v2](https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces) (version 2; [version 1](https://isitsolved.com/journal/3967e817cacc) is preserved, and the [diff](https://isitsolved.com/journal/d341970d0da1/diff) shows what changed), filed under the problem [IIS-L-23207](https://isitsolved.com/longlist/IIS-L-23207) (*Largest zero-dimensional intersection of r degree d hypersurfaces*)
+- **Version 2** answers the [audit of version 1](https://isitsolved.com/journal/2612.01656/review-of-iis-2612-01655-quartic-counts-confirmed-lean) (iis:2612.01656). The audit confirmed the counts, found that the Lean hypotheses of `LS.main34` were vacuous, and pointed out a published result implying the bound for four quartics. [`REVIEW-RESPONSE.md`](REVIEW-RESPONSE.md) lists every criticism, its resolution and the evidence. The [Lean build receipt of version 2](https://isitsolved.com/lean/receipts/ebf038fe76ae) is ACCEPTED: an independent node built the project from source and found no `sorry`, no `native_decide` and no axioms beyond `propext`, `Classical.choice` and `Quot.sound` in the 15 listed theorems, including `main34` and the non-vacuity theorems. The [build receipt of version 1](https://isitsolved.com/lean/receipts/5b98075d76b2) covers the version-1 sources only.
 
 ## The problem
 
@@ -135,7 +135,7 @@ These papers are linked rather than included here; see arXiv for each one's lice
 
 ## How to cite
 
-> Vineet Saraf, *The Lin–Singhal conjecture for quartic surfaces in ℙ³: a direct proof in every characteristic with finite certificates*, isitsolved.com, iis:2612.01655, version 2, 2026. https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces
+> Vineet Saraf, *The Lin–Singhal conjecture for quartic surfaces in ℙ³: a direct proof in every characteristic with finite certificates*, isitsolved.com, iis:2612.01655, version 2, 2026. https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces
 
 GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
 

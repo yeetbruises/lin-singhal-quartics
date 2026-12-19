@@ -7,7 +7,7 @@ cd lean
 lake build
 ```
 
-A clean build takes about 21 minutes on four cores. The largest kernel checks need about 5 GB of memory. [`lean-build-log.txt`](lean-build-log.txt) is the log of a from-scratch build of version 2, and [`LinSinghal/Audit.lean`](LinSinghal/Audit.lean) prints the axioms of the main declarations during the build. No listed declaration depends on any axiom beyond `propext`, `Classical.choice` and `Quot.sound`, and no declaration uses `sorry` or `native_decide`.
+A clean build takes about 21 minutes on four cores. The largest kernel checks need about 5 GB of memory. [`lean-build-log.txt`](lean-build-log.txt) is the log of a from-scratch build of version 2, and [`LinSinghal/Audit.lean`](LinSinghal/Audit.lean) prints the axioms of the main declarations during the build. No listed declaration depends on any axiom beyond `propext`, `Classical.choice` and `Quot.sound`, and no declaration uses `sorry` or `native_decide`. On isitsolved.com, the [Lean build receipt of version 2](https://isitsolved.com/lean/receipts/ebf038fe76ae) is ACCEPTED: an independent node built this project from source in 1,016 s, with no `sorry`, no `native_decide` and no axioms beyond the standard three in the listed theorems.
 
 ## What is proved
 
