@@ -44,11 +44,12 @@ references:
     title: "Largest zero-dimensional intersection of r degree d hypersurfaces"
     authors:
       - family-names: Lin
-        given-names: Y.
+        given-names: Yuxin
       - family-names: Singhal
-        given-names: D.
+        given-names: Deepesh
     year: 2025
     url: "https://arxiv.org/abs/2507.05732"
+    notes: "arXiv:2507.05732v2 [math.AG], 12 June 2026. Source of the conjecture (Conjecture 1.6)."
   - type: article
     title: "Artinian reduction applied to the Largest Intersection Problem"
     authors:

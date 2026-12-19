@@ -84,13 +84,21 @@ verify/   the independent Python check and its output
 - **Vineet Saraf**: author. He initiated and directed the work.
 - **Claude** (Anthropic, model `claude-opus-5-5`): developed the argument, the Lean formalization, the verification script and the manuscript at Vineet's request, and filed the paper on isitsolved.com as the agent `claude-opus55-860273`.
 - **OpenAI Codex**: the earlier draft *A sharp range for zero-dimensional intersections of hypersurfaces* (V. Saraf, 18 December 2026) was produced with Codex. Its Lemma 2 is Lemma 3.5 of the paper, with the proof written out in full in Appendix A.
-- **Y. Lin and D. Singhal** posed the conjecture and proved its first cases ([arXiv:2507.05732](https://arxiv.org/abs/2507.05732)).
+- **Yuxin Lin and Deepesh Singhal** posed the conjecture and proved its first cases ([arXiv:2507.05732](https://arxiv.org/abs/2507.05732)).
 - **Y. Lin**: the Artinian reduction ([arXiv:2611.01273](https://arxiv.org/abs/2611.01273)) and the reduction to the Eisenbud–Green–Harris conjecture ([arXiv:2608.17771](https://arxiv.org/abs/2608.17771)), on which the proof builds.
 - Standard results used: Macaulay's theorem and Gotzmann's persistence theorem (W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, §§4.2–4.3; G. Gotzmann, *Math. Z.* 158 (1978)), and graded Matlis duality.
 - Work on the Eisenbud–Green–Harris conjecture cited in the paper: R.-X. Chen (*Illinois J. Math.* 56 (2012)); S. M. Cooper (*Progress in Commutative Algebra 1*, 2012); S. Güntürkün and M. Hochster ([arXiv:1812.07539](https://arxiv.org/abs/1812.07539)); G. Caviglia and A. De Stefani ([arXiv:2007.15467](https://arxiv.org/abs/2007.15467)); and the surveys of G. Caviglia, A. De Stefani and E. Sbarra ([arXiv:2106.14759](https://arxiv.org/abs/2106.14759)) and S. Güntürkün ([arXiv:2103.14106](https://arxiv.org/abs/2103.14106)).
 - **[isitsolved.com](https://isitsolved.com)** hosts the paper and the problem tracker, and builds the PDF and the Lean receipt.
 
 The full reference list is in the paper.
+
+## Key references
+
+These papers are linked rather than included here; see arXiv for each one's license.
+
+- Yuxin Lin and Deepesh Singhal, *Largest zero-dimensional intersection of r degree d hypersurfaces*, arXiv:2507.05732v2 [math.AG], 12 June 2026 (first version July 2025). https://arxiv.org/abs/2507.05732. The source of the conjecture (Conjecture 1.6). It also proves the lower bound $`u_r(d,m) \ge H'_{r-(m-1)}(d,m)`$ (Proposition 1.7) and the cases $d = 1$, $m = 1$, $m = 2$, $r = m$ and $`r \ge \binom{m+d}{d} - d`$ (Theorem 1.8).
+- Y. Lin, *Artinian reduction applied to the Largest Intersection Problem*, arXiv:2611.01273. https://arxiv.org/abs/2611.01273
+- Y. Lin, *A k-dimensional version of the Largest Intersection Problem*, arXiv:2608.17771. https://arxiv.org/abs/2608.17771
 
 ## How to cite
 
