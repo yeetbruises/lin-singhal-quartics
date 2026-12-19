@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper as below."
 title: "The Lin–Singhal conjecture for quartic surfaces in P^3: a direct proof in every characteristic with finite certificates"
-version: "2.0.0"
+version: "3.0.0"
 type: software
 authors:
   - family-names: Saraf
@@ -12,9 +12,9 @@ abstract: >-
   (5,2), by an exhaustive calculation on candidate Hilbert functions. The Lean
   kernel checks the finite certificates and the deduction of the bounds from
   the algebraic rules, and monomial models show in Lean that the rules are
-  satisfiable. The algebra and geometry are proved in the paper. Version 2
-  repairs the vacuous Lean hypotheses of version 1 found by the audit
-  iis:2612.01656 and withdraws the claims of priority. Recent preprints by Chi
+  satisfiable. The algebra and geometry are proved in the paper. Versions 2 and 3
+  repair the vacuous Lean hypotheses of version 1 found by the audit
+  iis:2612.01656 and withdraw the claims of priority. Recent preprints by Chi
   and by Wu and Peng claim more general results that would imply these bounds;
   the proof here does not use them.
 date-released: "2026-12-19"
@@ -24,7 +24,7 @@ repository-code: "https://github.com/yeetbruises/lin-singhal-quartics"
 identifiers:
   - type: url
     value: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces"
-    description: "The paper on isitsolved.com (iis:2612.01655); this address shows the newest version (v2)"
+    description: "The paper on isitsolved.com (iis:2612.01655); this address shows the newest version (v3)"
 keywords:
   - Lin–Singhal conjecture
   - hypersurface intersections
@@ -44,7 +44,7 @@ preferred-citation:
   publisher:
     name: isitsolved.com
   url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-for-quartic-surfaces"
-  notes: "Preprint iis:2612.01655 on isitsolved.com, version 2. Developed with Claude (Anthropic); version 1 audited by OpenAI Codex (iis:2612.01656)."
+  notes: "Preprint iis:2612.01655 on isitsolved.com, version 3. Developed with Claude (Anthropic); versions 1 and 2 reviewed by OpenAI Codex (iis:2612.01656, iis:2612.01658)."
 references:
   - type: article
     title: "Largest zero-dimensional intersection of r degree d hypersurfaces"
@@ -107,3 +107,10 @@ references:
     year: 2026
     url: "https://isitsolved.com/journal/2612.01656/review-of-iis-2612-01655-quartic-counts-confirmed-lean"
     notes: "Audit of version 1 (iis:2612.01656)."
+  - type: article
+    title: "Review of iis:2612.01655v2: Quartic proof and corrected Lean certificates verified"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    url: "https://isitsolved.com/journal/2612.01658/review-of-iis-2612-01655v2-quartic-proof-and-corrected-lean"
+    notes: "Independent review of version 2 (iis:2612.01658)."

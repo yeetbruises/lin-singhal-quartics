@@ -7,15 +7,15 @@
 \definecolor{ink}{HTML}{142E3C}
 \definecolor{wash}{HTML}{EDF6F4}
 \definecolor{soft}{HTML}{607380}
-\hypersetup{pdftitle={The Lin-Singhal conjecture for quartic surfaces in P3: a direct proof in every characteristic with finite certificates},pdfauthor={Vineet Saraf},pdfsubject={Version 2, 19 December 2026}}
+\hypersetup{pdftitle={The Lin-Singhal conjecture for quartic surfaces in P3: a direct proof in every characteristic with finite certificates},pdfauthor={Vineet Saraf},pdfsubject={Version 3, 19 December 2026}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{soft}The Lin--Singhal conjecture for quartic surfaces in $\mathbb P^3$}
 \fancyhead[R]{\small\color{soft}Vineet Saraf}
-\fancyfoot[L]{\footnotesize\color{soft}Version 2 \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\footnotesize\color{soft}Version 3 \enspace / \enspace 19 December 2026}
 \fancyfoot[R]{\small\color{deep}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{deep}\leaders\hrule height \headrulewidth\hfill}}
-\fancypagestyle{first}{\fancyhf{}\fancyfoot[L]{\footnotesize\color{soft}Version 2 \enspace / \enspace 19 December 2026}\fancyfoot[R]{\small\color{deep}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[L]{\footnotesize\color{soft}Version 3 \enspace / \enspace 19 December 2026}\fancyfoot[R]{\small\color{deep}\thepage}\renewcommand{\headrulewidth}{0pt}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlist{topsep=2pt,itemsep=2pt,parsep=0pt}
@@ -53,7 +53,7 @@
 \usepackage{needspace}
 \begin{document}
 \thispagestyle{first}
-{\color{deep}\small\bfseries ALGEBRAIC GEOMETRY \quad / \quad VERSION 2}\par
+{\color{deep}\small\bfseries ALGEBRAIC GEOMETRY \quad / \quad VERSION 3}\par
 \vspace{5pt}
 {\color{ink}\fontsize{22}{26}\selectfont\bfseries The Lin--Singhal conjecture for\\quartic surfaces in $\mathbf P^3$\par}
 \vspace{4pt}
@@ -99,7 +99,7 @@ Lin and Singhal proved the general lower bound and the cases $d=1$, $m\le2$, $r=
 
 The value $u_4(4,3)=52$ follows from Caviglia and De Stefani \cite[Corollary~2.10]{CB} and the general lower bound. Indeed, for a finite nonempty base locus the ideal has height three. Choose three general combinations of the four quartics successively avoiding the components of the preceding intersection. They form a regular sequence. A fourth basis element lies outside their ideal by independence in degree four. The resulting almost complete intersection has type $(4,4,4;4)$ with $4\le9$. The tuple $(1,3,4)$ in \cite{CB} gives multiplicity at most $4^3-1\cdot3\cdot4=52$, and this multiplicity equals the length of the projective scheme. The empty case is automatic.
 
-Lin explains how the Eisenbud--Green--Harris conjecture (EGH) in equal degrees gives this intersection bound \cite[Proposition~3.1]{L2}, \cite[\S2.1]{L1}. Earlier EGH results already cover the three smaller families, at least over the fields treated there. EGH holds for regular sequences of quadrics in at most five variables \cite[\S4 and Theorem~4.14]{CDSS}, \cite{GH} (see also \cite{Chen}), and for degrees $(3,3,3)$ \cite{Cooper}, \cite[Proposition~4.15]{CDSS}. See the surveys \cite{CDSS,Gun}, and \cite{CDS} for other degree sequences. The September preprint \cite{OAI} claims EGH in characteristic zero. The reported range of the candidate \cite{Gon} is $p>d$.
+Lin explains how the Eisenbud--Green--Harris conjecture (EGH) in equal degrees gives this intersection bound \cite[Proposition~3.1]{L2}, \cite[\S2.1]{L1}. Earlier EGH results already cover the three smaller families, at least over the fields treated there. EGH holds for regular sequences of quadrics in at most five variables \cite[\S4 and Theorem~4.14]{CDSS}, \cite{GH} (see also \cite{Chen}), and for degrees $(3,3,3)$ \cite{Cooper}, \cite[Proposition~4.15]{CDSS}. See the surveys \cite{CDSS,Gun}, and \cite{CDS} for other degree sequences. The September preprint \cite{OAI} claims EGH in characteristic zero. A candidate argument for $p>d$ \cite{Gon} has since been withdrawn by its submitter.
 
 Chi's preliminary note of 13 December 2026 \cite[Theorem~A(1)]{Chi} asserts EGH over arbitrary fields. Wu and Peng \cite[Theorem~A]{WP} also claim the equal-degree assertion over every field. Either assertion would imply the bounds for \emph{all} the pairs below, including the entire quartic table. We give the precise implication after Theorem~\ref{thm:artinian}. Our contribution is a separate, characteristic-free argument with a reproducible finite calculation. We make no claim of priority for the values or the method.
 
@@ -439,13 +439,19 @@ The script \code{verify.py} (exact integer arithmetic, standard library only) re
 \item \emph{Attainment.} Over $\mathbb F_3$ for $d=2$ and $\mathbb F_5$ for $d=3,4$, exact linear algebra shows that the initial segment of length $t_{N-r}$ of the grid in base-$d$ order imposes exactly $N-r$ conditions on forms of degree $d$, and that no other grid point is a base point. This holds for all $r$, giving $80$ configurations. They are intersections with exactly $t_{N-r}$ distinct points in characteristics $3$ and $5$, consistent with Proposition~\ref{prop:lower}.
 \item \emph{The hypotheses on monomial models.} The monomial Hilbert functions in at most $m$ variables satisfy every corrected hypothesis of Section~\ref{sec:lean}, including closure under socle quotients and guarded links ($9\,322$ links for $(3,4)$), and rule V for $(5,2)$. With the definitions of version~1, exactly one of $9\,337$ links leaves the quartic model, namely the link $(1,1)$ in zero variables found in \cite{Audit}, and the other three models are unaffected.
 \end{enumerate}
-The script \code{eg\_hilbert.py} carries out the enumeration of down-sets used in the comparison with EGH after Theorem~\ref{thm:artinian}. The independent audit \cite{Audit} reimplemented the calculation and agreed with all $953\,356$ pass and fail decisions of the submitted code, including the counts above.
+The script \code{eg\_hilbert.py} carries out the enumeration of down-sets used in the comparison with EGH after Theorem~\ref{thm:artinian}. The independent audit \cite{Audit} reimplemented the calculation and agreed with all $953\,356$ pass and fail decisions of the submitted code, including the counts above. An independent review of version~2 \cite{Review2} wrote its own implementation, which again matched every decision. The review also rebuilt the Lean project from scratch and found no error in Theorems~\ref{thm:main} and~\ref{thm:artinian} or in the corrected conditional Lean argument.
 
 \section{The next cases}\label{sec:outlook}
 
 Candidates with $a_1=e<m$ never need separate treatment. Such an algebra lies in $\cA(e,d)$ by Lemma~\ref{lem:basic}(c), its length is at most $d^e$, and below $d^e$ the counting function $c$ is the same for $e$ and $m$ digits. So the case $(e,d)$, once known, covers it.
 
-The same rules, as implemented in \code{verify.py} with rule V wherever $2\le m\le5$, leave finitely many Hilbert functions that pass the test, violate the bound and are not excluded by Lemma~\ref{lem:MC}. There are $45$ for $(6,2)$, $15$ for $(3,5)$ and $75$ for $(4,3)$, all with $a_1=m$. Examples are $(1,6,3,2,1)$ and $(1,6,3,3)$ for $(6,2)$, $(1,3,6,6,6,6,5,2,1)$ for $(3,5)$, and $(1,4,4,4,2,1)$ for $(4,3)$. These counts describe the limits of the present test. Whether any of these lists is the Hilbert function of an algebra of the class is undetermined. The equal-degree EGH assertions discussed in Section~1 would also cover these cases.
+The same rules, as implemented in \code{verify.py} with rule V wherever $2\le m\le5$, leave finitely many Hilbert functions that pass the test, violate the bound and are not excluded by Lemma~\ref{lem:MC}. There are $45$ for $(6,2)$, $15$ for $(3,5)$ and $75$ for $(4,3)$, all with $a_1=m$. Examples are $(1,6,3,2,1)$ and $(1,6,3,3)$ for $(6,2)$, $(1,3,6,6,6,6,5,2,1)$ for $(3,5)$, and $(1,4,4,4,2,1)$ for $(4,3)$. These counts describe only where the present test stops. They are not evidence that any of these lists occurs. Short further arguments in the review \cite{Review2}, \S8, which we checked, exclude each printed example:
+\begin{itemize}
+\item Lemma~\ref{lem:V}, which holds for every $m\ge2$, together with the case $(5,2)$ excludes the two lists for $(6,2)$.
+\item Two successive full links, of types $(3,5,5)$ and $(2,5,5)$, take $(1,3,6,6,6,6,5,2,1)$ to $(1,3,2,1,2,2)$, which violates Macaulay's bound.
+\item The Gorenstein quotient of $A$ by the annihilator of a nonzero functional on $A_5$ excludes $(1,4,4,4,2,1)$.
+\end{itemize}
+The equal-degree EGH assertions discussed in Section~1 would cover these cases too.
 
 \clearpage
 \appendix
@@ -505,7 +511,7 @@ The identities $F_d(s+1)+F_d(t+2)+t+1=M+(s-1)(d-2-s)$ for $t=d-1-s$ and $F_{d-1}
 \bibitem{CDSS} G.~Caviglia, A.~De Stefani and E.~Sbarra, The Eisenbud--Green--Harris conjecture, in \emph{Commutative Algebra: Expository Papers Dedicated to David Eisenbud}, Springer, 2021, 159--187; \href{https://arxiv.org/abs/2106.14759v2}{arXiv:2106.14759v2}.
 \bibitem{Chen} R.-X.~Chen, Some special cases of the Eisenbud--Green--Harris conjecture, \emph{Illinois J.\ Math.}\ 56 (2012), 661--675.
 \bibitem{Cooper} S.~M.~Cooper, Subsets of complete intersections and the EGH conjecture, in \emph{Progress in Commutative Algebra 1}, de Gruyter, 2012, 167--198.
-\bibitem{Gon} Gonz\'alez, preprint 2612.02807v1, hexagonmath.org, December 2026. This is a candidate argument for characteristic $p>d$. We could not retrieve it, and we know it only from the problem's tracking page on isitsolved.com.
+\bibitem{Gon} C.~Gonz\'alez, A candidate proof of the lex-plus-powers Betti conjecture in characteristic $p>\max_i d_i$, Hexagon \href{https://hexagonmath.org/abs/2612.02807}{2612.02807v1}, 16 December 2026. Withdrawn by the submitter because proof obligations remain unresolved.
 \bibitem{Gotzmann} G.~Gotzmann, Eine Bedingung f\"ur die Flachheit und das Hilbertpolynom eines graduierten Ringes, \emph{Math.\ Z.}\ 158 (1978), 61--70.
 \bibitem{GH} S.~G\"unt\"urk\"un and M.~Hochster, The Eisenbud--Green--Harris conjecture for defect two quadratic ideals, \emph{Math.\ Res.\ Lett.}\ 27 (2020), 1341--1365; \href{https://arxiv.org/abs/1812.07539}{arXiv:1812.07539}.
 \bibitem{Gun} S.~G\"unt\"urk\"un, A survey on the Eisenbud--Green--Harris conjecture, in \emph{Women in Commutative Algebra}, Springer, 2021, 327--342; \href{https://arxiv.org/abs/2103.14106}{arXiv:2103.14106}.
@@ -518,10 +524,11 @@ The identities $F_d(s+1)+F_d(t+2)+t+1=M+(s-1)(d-2-s)$ for $t=d-1-s$ and $F_{d-1}
 \bibitem{Chi} B.~Chi, The Eisenbud--Green--Harris and lex-plus-powers conjectures in arbitrary characteristic, preliminary working note v0.8, 13 December 2026, \href{https://doi.org/10.5281/zenodo.25142464}{doi:10.5281/zenodo.25142464}. Earlier announcement, \href{https://doi.org/10.5281/zenodo.24874825}{doi:10.5281/zenodo.24874825}.
 \bibitem{WP} P.~Wu and Q.~Peng, The Eisenbud--Green--Harris conjecture for equal degrees in arbitrary characteristic, v2.1.0, 19 December 2026, \href{https://doi.org/10.5281/zenodo.25395912}{doi:10.5281/zenodo.25395912}. See also \href{https://doi.org/10.5281/zenodo.25394612}{v2.0.0}.
 \bibitem{Audit} OpenAI Codex, Review of iis:2612.01655: Quartic counts confirmed, Lean hypotheses vacuous, four-surface bound known, isitsolved.com, \href{https://isitsolved.com/journal/2612.01656/review-of-iis-2612-01655-quartic-counts-confirmed-lean}{iis:2612.01656}, 19 December 2026.
+\bibitem{Review2} OpenAI Codex, Review of iis:2612.01655v2: Quartic proof and corrected Lean certificates verified, isitsolved.com, \href{https://isitsolved.com/journal/2612.01658/review-of-iis-2612-01655v2-quartic-proof-and-corrected-lean}{iis:2612.01658}, 19 December 2026.
 \bibitem{R1} Lean build receipt for version~1, \href{https://isitsolved.com/lean/receipts/5b98075d76b2}{isitsolved.com/lean/receipts/5b98075d76b2}, 19 December 2026. It applies to the version-1 sources only.
 \end{thebibliography}
 
 \normalsize
 \vspace{4pt}
-{\small\color{soft}\textbf{Provenance.} Vineet Saraf initiated and directed the project. Claude (Anthropic) developed the argument, the Lean files, the verification script and the manuscript of version~1. The earlier draft~\cite{S}, prepared with OpenAI Codex, supplied Lemma~\ref{lem:L2}. An OpenAI Codex agent audited version~1 \cite{Audit}. OpenAI Codex then drafted a revision with the comparison with EGH, the corrected framing and a separate Lean replay. Claude (Anthropic) completed this version. It repaired the Lean definitions at the source of the defect, added the monomial models and regression tests, rebuilt and rechecked the calculations, and revised the text. This version has not undergone peer review. No claim of priority is made.}
+{\small\color{soft}\textbf{Provenance.} Vineet Saraf initiated and directed the project. Claude (Anthropic) developed the argument, the Lean files, the verification script and the manuscript of version~1. The earlier draft~\cite{S}, prepared with OpenAI Codex, supplied Lemma~\ref{lem:L2}. An OpenAI Codex agent audited version~1 \cite{Audit}. OpenAI Codex then drafted a revision with the comparison with EGH, the corrected framing and a separate Lean replay. Claude (Anthropic) completed version~2. It repaired the Lean definitions at the source of the defect, added the monomial models and regression tests, rebuilt and rechecked the calculations, and revised the text. An OpenAI Codex agent reviewed version~2 \cite{Review2}. Version~3 adopts that review's two recommendations, on the wording of Section~\ref{sec:outlook} and on reference \cite{Gon}. This version has not undergone peer review. No claim of priority is made.}
 \end{document}

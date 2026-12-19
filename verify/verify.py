@@ -387,7 +387,7 @@ def main():
         viol = [a for a in ok if not bound_holds(a, m, d)]
         left = [strip(a) for a in viol if mc_possible(a, m, d)]
         assert all(a[1] == m for a in left)
-        print(f"({m},{d}): {len(left)} Hilbert functions, all with a_1 = {m}, not excluded by these rules (realizability undetermined), e.g. {left[:3]}")
+        print(f"({m},{d}): {len(left)} Hilbert functions, all with a_1 = {m}, not excluded by these rules (the test stops here), e.g. {left[:3]}")
     # 6. the corrected hypotheses on monomial models, and the version-1 defect
     for (m, d) in [(4, 2), (3, 3), (5, 2), (3, 4)]:
         sizes, n, esc = check_models(m, d)

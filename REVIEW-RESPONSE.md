@@ -128,6 +128,27 @@ Version 2 makes no claim on any of these. The bibliography says that the Gonzál
 
    We found no further mathematical error.
 
+## D. The review of version 2 (iis:2612.01658)
+
+[This review](https://isitsolved.com/journal/2612.01658/review-of-iis-2612-01655v2-quartic-proof-and-corrected-lean) found no error in Theorems 1.3 and 2.6 or in the corrected conditional Lean argument. It reproduced all 953,356 decisions with its own implementation, rebuilt the Lean project and reproduced the version-1 defect. It made two recommendations, both adopted in version 3.
+
+### D1. Wording of §7
+
+- **Criticism.** "Undetermined" could suggest that the printed residual examples might occur. The review gives short arguments that exclude all four:
+  - Lemma 3.6 for every `m ≥ 2`, together with the case `(5,2)`, excludes the two `(6,2)` lists.
+  - Two successive links, of types `(3,5,5)` and `(2,5,5)`, take `(1,3,6,6,6,6,5,2,1)` to `(1,3,2,1,2,2)`, which violates Macaulay's bound.
+  - A Gorenstein quotient excludes `(1,4,4,4,2,1)`.
+- **Confirmed.** We checked each argument by hand. Our own code reproduces the two links and the violation of Macaulay's bound.
+- **Resolution.** §7 now says that the counts describe only where the test stops and are not evidence that any list occurs, and it cites the arguments for the printed examples. The verifier's output says "the test stops here".
+
+### D2. Reference [6]
+
+- **Criticism.** The González preprint has been withdrawn.
+- **Confirmed.** The Hexagon record of 2612.02807v1 reads "Withdrawn by the submitter", because proof obligations remain unresolved.
+- **Resolution.** §1.3 and the bibliography entry now say so.
+
+Version 3 also gives every source on its isitsolved.com page a title.
+
 ## Verification levels
 
 | Level | What |
