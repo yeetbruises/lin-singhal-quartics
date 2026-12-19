@@ -1,4 +1,5 @@
 import LinSinghal.MC
+import LinSinghal.VDefs
 /-!
 # Rule V for `d = 2` (the Veronese splitting)
 
@@ -11,28 +12,12 @@ namespace LS
 variable {P : Nat → List Nat → Prop}
 
 structure VFacts (P : Nat → List Nat → Prop) : Prop where
-  split : ∀ {m a}, P m a → get a 1 = m → 2 ≤ m → get a 2 ≤ m - 1 →
+  /-- Rule V (manuscript, Lemma 3.6), needed only for `2 ≤ m ≤ 5`. -/
+  split : ∀ {m a}, P m a → get a 1 = m → 2 ≤ m → m ≤ 5 → get a 2 ≤ m - 1 →
     ∃ q0 q1 : List Nat, (∀ t, get a t = get q0 t + sh q1 t) ∧ get q0 0 = 1 ∧ get q0 1 = m - 1 ∧
       (∀ u, get q1 u ≤ get q0 u) ∧ P (m-1) q0 ∧ (strip q1 = [] ∨ P (m-1) q1)
-  mono : ∀ {e m a}, P e a → e ≤ m → P m a
-
-/-- The Hilbert functions (trailing zeros removed) that pass the `(4,2)` certificate; the theorem
-`V42.mem_V42lit` shows that every algebra of the class with at most four variables (`d = 2`) has
-its Hilbert function in this list. -/
-def V42lit : List (List Nat) :=
-  [[1],[1,1],[1,2],[1,2,1],[1,3],[1,3,1],[1,3,2],[1,3,3],[1,3,3,1],[1,4],[1,4,1],[1,4,2],[1,4,3],[1,4,3,1],[1,4,4],[1,4,4,1],[1,4,5],[1,4,5,1],[1,4,5,2],[1,4,6],[1,4,6,1],[1,4,6,2],[1,4,6,3],[1,4,6,4],[1,4,6,4,1]]
-
-/-- Pieces of a Veronese split must be certified `(4,2)` Hilbert functions (or zero). -/
-def pieceOK42 (q : List Nat) : Bool := (strip q).isEmpty || decide (strip q ∈ V42lit)
-
-/-- Rule V with the second piece searched among the candidates `cands`. -/
-def vsplitL (cands : List (List Nat)) (pieceOK : List Nat → Bool) (m : Nat) (a : List Nat) : Bool :=
-  cands.any fun q1 =>
-    splitOK pieceOK m a ((List.range a.length).map fun t => get a t - sh q1 t) q1
-
-/-- The extra rule V for `2 ≤ m ≤ 5`: the second piece is zero or a certified `(4,2)` function. -/
-def extraV (m : Nat) (a : List Nat) : Bool :=
-  m < 2 || 5 < m || m - 1 < get a 2 || vsplitL ([] :: V42lit) pieceOK42 m (pad a (m+1))
+  /-- Adding variables (Lemma 3.1(d)), needed only into four variables. -/
+  mono : ∀ {e a}, P e a → e ≤ 4 → P 4 a
 
 theorem strip_eq_of_get_eq : ∀ {a b : List Nat}, (∀ i, get a i = get b i) → strip a = strip b := by
   intro a
@@ -99,7 +84,7 @@ theorem extraV_ok (F : Facts 2 P) (V : VFacts P) (hmem : ∀ {q}, P 4 q → stri
   · simp [ha2]
   simp only [hm2, hm5, ha2, decide_false, Bool.false_or]
   rw [get_strip] at ha2
-  obtain ⟨q0, q1, hsum, h00, h01, hdec, hp0, hp1⟩ := V.split h hm (by omega) (by omega)
+  obtain ⟨q0, q1, hsum, h00, h01, hdec, hp0, hp1⟩ := V.split h hm (by omega) (by omega) (by omega)
   have hlen : (strip a).length ≤ m + 1 := by have := F.ciLen h; rwa [length_ciHF_two] at this
   have hzero : ∀ t, m + 1 ≤ t → get a t = 0 := fun t ht => get_strip_eq_zero_of_ge a (by omega)
   have hn : (pad (strip a) (m+1)).length = m + 1 := length_pad hlen

@@ -1,4 +1,4 @@
-import LinSinghal.V
+import LinSinghal.VDefs
 import LinSinghal.Split
 /-!
 # The four certified cases

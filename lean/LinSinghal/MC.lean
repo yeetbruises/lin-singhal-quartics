@@ -47,7 +47,7 @@ theorem sum_set_pred : ∀ (l : List Nat) (i : Nat), i < l.length → 1 ≤ get 
       omega
 
 theorem get_set_ne (l : List Nat) {i j : Nat} (v : Nat) (h : i ≠ j) : get (l.set i v) j = get l j := by
-  simp [get, List.getD_eq_getElem?_getD, List.getElem?_set, h]
+  simp [get, List.getD_eq_getElem?_getD, h]
 
 theorem total_decTop {a : List Nat} (hne : strip a ≠ []) : total (decTop a) + 1 = total a := by
   have hl : 0 < (strip a).length := List.length_pos_iff.mpr hne
@@ -141,7 +141,14 @@ theorem bound_of_cert_mc (F : Facts d P) {extra : Nat → List Nat → Bool}
       simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, Nat.not_lt, Nat.not_le] at hf
       obtain ⟨⟨hlen2, hshort⟩, hbad⟩ := hf
       have hne : strip ap0 ≠ [] := by intro hs; rw [hs] at hlen2; simp at hlen2
-      have hp := F.links h ap0 hap hne
+      -- a stripped list with at most one entry satisfies the bound, so `a` has at least two
+      have big : 2 ≤ (strip a).length := by
+        apply Nat.le_of_not_lt
+        intro hsmall
+        have := hle _ hL
+        rw [sumTo_eq_total (by omega)] at hbl
+        omega
+      have hp := F.links h big ap0 hap hne
       rw [total_strip] at hshort
       have := ih ap0 (by omega) hp
       rw [boundB_strip, this] at hbad

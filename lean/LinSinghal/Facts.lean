@@ -2,35 +2,48 @@ import LinSinghal.Box
 /-!
 # From the rules to the bound
 
-`Facts d P` packages the algebraic input.  `P m a` means: `a` is, up to trailing zeros, the Hilbert
-function of a standard graded algebra `k[x₁,…,x_m]/J` (k algebraically closed) whose degree-`d`
-component has no common zero in `ℙ^{m-1}`.  Every field is proved in Section 3 of the manuscript;
-here they are hypotheses.  From them, a kernel-checked certificate yields the bound for all `a`
-with `P m a`.
+`Facts d P` packages the algebraic input.  The intended `P m a` means: `a` is, up to trailing zeros,
+the Hilbert function of a nonzero standard graded algebra `𝕜[x₁,…,x_m]/J` (`𝕜` algebraically
+closed, any characteristic) whose degree-`d` component `J_d` has no common zero in `ℙ^{m-1}`; for
+`m = 0` the only such algebra is `𝕜`.  Every field is proved for that class in Section 3 of the
+manuscript; here the fields are hypotheses.  From them, a kernel-checked certificate yields the
+bound for all `a` with `P m a`.
+
+Version 1 of this structure was unsatisfiable by any predicate with a single instance (audit
+iis:2612.01656): the unguarded `links` field, combined with fictitious complete-intersection types
+at `m = 0`, forced `P 0 [1,1]`, contradicting `vars`.  Version 2 removes the fictitious types (see
+`ciTypes`) and guards `links`; `LinSinghal.Model` proves the corrected package satisfiable by
+monomial models containing the extremal quartic Hilbert function.
 -/
 namespace LS
 
 structure Facts (d : Nat) (P : Nat → List Nat → Prop) : Prop where
-  /-- `a₀ = 1`. -/
+  /-- `a₀ = 1` (manuscript, Lemma 3.1(a)). -/
   head   : ∀ {m a}, P m a → get a 0 = 1
-  /-- `a₁ ≤ m`. -/
+  /-- `a₁ ≤ m` (Lemma 3.1(a)). -/
   vars   : ∀ {m a}, P m a → get a 1 ≤ m
   /-- Hilbert functions are taken up to trailing zeros. -/
   stripP : ∀ {m a}, P m a → P m (strip a)
-  /-- Rule E: an algebra with `e` effective variables is in the class for `e` variables. -/
+  /-- Rule E: an algebra with `e` effective variables is in the class for `e` variables
+  (Lemma 3.1(c); for `e = 0` the class is `{𝕜}`). -/
   eff    : ∀ {m a}, P m a → P (get a 1) a
-  /-- Rule CI for the complete intersection of type `(d,…,d)`. -/
+  /-- Rule CI for the complete intersection of type `(d,…,d)` (Lemma 3.1(e)). -/
   ci     : ∀ {m a}, P m a → ∀ i, get a i ≤ get (ciHF (List.replicate m d)) i
   ciLen  : ∀ {m a}, P m a → (strip a).length ≤ (ciHF (List.replicate m d)).length
-  /-- Rules M and G for the whole Hilbert function (zeros included). -/
-  growth : ∀ {m a} (n : Nat), P m a → growthOK d (pad (strip a) n) = true
-  /-- Rules M, G, L2, CI, ML. -/
+  /-- Rules M and G along the Hilbert function, zeros included, up to the socle degree of the
+  `(d,…,d)` complete intersection (Lemma 3.3).  Version 1 asked this for every padding length;
+  only this one is used. -/
+  growth : ∀ {m a}, P m a → growthOK d (pad (strip a) (ciHF (List.replicate m d)).length) = true
+  /-- Rules M, G, L2, CI, ML (Lemmas 3.1(e), 3.2, 3.3 and 3.5). -/
   loc    : ∀ {m a}, P m a → localOK m d (strip a) = true
-  /-- Rules L and T: links of the algebra and of its truncations are in the class. -/
-  links  : ∀ {m a}, P m a → ∀ ap ∈ allLinks m d (strip a), strip ap ≠ [] → P m ap
-  /-- Quotient by a socle element of top degree. -/
+  /-- Rules L and T: links of the algebra and of its truncations are in the class (Lemma 3.4).
+  Required only when the stripped Hilbert function has at least two entries, as for `socle`;
+  version 1 had no such guard. -/
+  links  : ∀ {m a}, P m a → 2 ≤ (strip a).length →
+    ∀ ap ∈ allLinks m d (strip a), strip ap ≠ [] → P m ap
+  /-- Quotient by a socle element of positive top degree (Lemma 3.1(b)). -/
   socle  : ∀ {m a}, P m a → 2 ≤ (strip a).length → P m (decTop a)
-  /-- The length is at most `d^m` (a complete intersection of `m` forms of degree `d`). -/
+  /-- The length is at most `d^m` (Lemma 3.1(e)). -/
   len    : ∀ {m a}, P m a → total a ≤ d ^ m
 
 variable {d : Nat} {P : Nat → List Nat → Prop}
@@ -90,7 +103,10 @@ theorem chk_of_P (F : Facts d P) {extra : Nat → List Nat → Bool}
             intro ap hap
             by_cases hs : strip ap = []
             · exact chk_of_strip_nil _ _ _ _ _ _ hs
-            · exact ih false m ap (F.links h ap hap hs)
+            · have pos := List.length_pos_iff.mpr hne
+              have n1 : ¬ ((strip a).length == 1) = true := by assumption
+              rw [beq_iff_eq] at n1
+              exact ih false m ap (F.links h (by omega) ap hap hs)
 
 /-- The padded Hilbert function of an algebra of the class lies in the enumeration. -/
 theorem pad_mem_seqs (F : Facts d P) {m : Nat} {a : List Nat} (h : P m a) :
@@ -101,7 +117,7 @@ theorem pad_mem_seqs (F : Facts d P) {m : Nat} {a : List Nat} (h : P m a) :
   apply mem_seqs d m _ _ hD (length_pad hlen)
   · rw [get_pad, get_strip]; exact F.head h
   · intro i h1 h2
-    have hg := F.growth (ciHF (List.replicate m d)).length h
+    have hg := F.growth h
     simp only [okAt, Bool.and_eq_true, decide_eq_true_eq, Bool.or_eq_true, beq_iff_eq]
     refine ⟨?_, ?_⟩
     · rw [get_pad, get_strip]

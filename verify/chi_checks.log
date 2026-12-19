@@ -1,0 +1,5 @@
+Veronese binomials passed for b,q in {3,4}, p in {2,3}.
+Recovered the q=2, b=3, p=2 obstruction.
+b, degree, slope sum, character count, total rank: 2 4 4 1 4
+b, degree, slope sum, character count, total rank: 3 3 3 3 9
+b, degree, slope sum, character count, total rank: 4 8 16 16 128

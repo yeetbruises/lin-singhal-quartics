@@ -1,16 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper as below."
-title: "The Lin–Singhal conjecture holds for quartic surfaces in P^3, in every characteristic"
+title: "The Lin–Singhal conjecture for quartic surfaces in P^3: a direct proof in every characteristic with finite certificates"
+version: "2.0.0"
 type: software
 authors:
   - family-names: Saraf
     given-names: Vineet
 abstract: >-
-  Paper, Lean 4 formalization and independent verification script proving the
-  Lin–Singhal conjecture on the largest zero-dimensional intersection of r
-  degree-d hypersurfaces for (m,d) = (3,4), (3,3), (4,2), (5,2), over every
-  algebraically closed field. Developed with Claude (Anthropic), building on an
-  earlier draft produced with OpenAI Codex.
+  A direct, characteristic-free computational proof of the Lin–Singhal formula
+  for quartic surfaces in projective three-space and for (m,d) = (3,3), (4,2),
+  (5,2), by an exhaustive calculation on candidate Hilbert functions. The Lean
+  kernel checks the finite certificates and the deduction of the bounds from
+  the algebraic rules, and monomial models show in Lean that the rules are
+  satisfiable. The algebra and geometry are proved in the paper. Version 2
+  repairs the vacuous Lean hypotheses of version 1 found by the audit
+  iis:2612.01656 and withdraws the claims of priority. Recent preprints by Chi
+  and by Wu and Peng claim more general results that would imply these bounds;
+  the proof here does not use them.
 date-released: "2026-12-19"
 license: CC-BY-4.0
 url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
@@ -18,7 +24,7 @@ repository-code: "https://github.com/yeetbruises/lin-singhal-quartics"
 identifiers:
   - type: url
     value: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
-    description: "The paper on isitsolved.com (iis:2612.01655)"
+    description: "The paper on isitsolved.com (iis:2612.01655); this address shows the newest version"
 keywords:
   - Lin–Singhal conjecture
   - hypersurface intersections
@@ -29,7 +35,7 @@ keywords:
   - Lean 4
 preferred-citation:
   type: article
-  title: "The Lin–Singhal conjecture holds for quartic surfaces in P^3, in every characteristic"
+  title: "The Lin–Singhal conjecture for quartic surfaces in P^3: a direct proof in every characteristic with finite certificates"
   authors:
     - family-names: Saraf
       given-names: Vineet
@@ -38,7 +44,7 @@ preferred-citation:
   publisher:
     name: isitsolved.com
   url: "https://isitsolved.com/journal/2612.01655/the-lin-singhal-conjecture-holds-for-quartic-surfaces"
-  notes: "Preprint iis:2612.01655 on isitsolved.com. Developed with Claude (Anthropic)."
+  notes: "Preprint iis:2612.01655 on isitsolved.com, version 2. Developed with Claude (Anthropic); version 1 audited by OpenAI Codex (iis:2612.01656)."
 references:
   - type: article
     title: "Largest zero-dimensional intersection of r degree d hypersurfaces"
@@ -48,19 +54,56 @@ references:
       - family-names: Singhal
         given-names: Deepesh
     year: 2025
-    url: "https://arxiv.org/abs/2507.05732"
-    notes: "arXiv:2507.05732v2 [math.AG], 12 June 2026. Source of the conjecture (Conjecture 1.6)."
+    url: "https://arxiv.org/abs/2507.05732v2"
+    notes: "arXiv:2507.05732v2 [math.AG], 12 June 2026. Source of the conjecture (Conjecture 1.6) and of the lower bound (Proposition 1.7)."
   - type: article
     title: "Artinian reduction applied to the Largest Intersection Problem"
     authors:
       - family-names: Lin
         given-names: Y.
     year: 2026
-    url: "https://arxiv.org/abs/2611.01273"
+    url: "https://arxiv.org/abs/2611.01273v1"
+    notes: "arXiv:2611.01273v1. Theorem 1.5 gives r >= 21 for quartics in P^3; Section 2.1 explains the implication from EGH."
   - type: article
     title: "A k-dimensional version of the Largest Intersection Problem"
     authors:
       - family-names: Lin
         given-names: Y.
     year: 2026
-    url: "https://arxiv.org/abs/2608.17771"
+    url: "https://arxiv.org/abs/2608.17771v2"
+    notes: "arXiv:2608.17771v2. Proposition 3.1 (with k = 0) derives the bound from EGH."
+  - type: article
+    title: "A Cayley–Bacharach theorem for points in projective space"
+    authors:
+      - family-names: Caviglia
+        given-names: Giulio
+      - family-names: De Stefani
+        given-names: Alessandro
+    year: 2020
+    url: "https://arxiv.org/abs/2006.14717v2"
+    notes: "Corollary 2.10 gives the r = 4 upper bound."
+  - type: article
+    title: "The Eisenbud–Green–Harris and Lex-Plus-Powers conjectures in arbitrary characteristic"
+    authors:
+      - family-names: Chi
+        given-names: Byoungchan
+    year: 2026
+    doi: "10.5281/zenodo.25142464"
+    notes: "Preliminary working note v0.8, Theorem A(1)."
+  - type: article
+    title: "The Eisenbud–Green–Harris conjecture for equal degrees in arbitrary characteristic"
+    authors:
+      - family-names: Wu
+        given-names: Peiwei
+      - family-names: Peng
+        given-names: Qian
+    year: 2026
+    doi: "10.5281/zenodo.25395912"
+    notes: "Preprint v2.1.0, Theorem A."
+  - type: article
+    title: "Review of iis:2612.01655: Quartic counts confirmed, Lean hypotheses vacuous, four-surface bound known"
+    authors:
+      - name: "OpenAI Codex"
+    year: 2026
+    url: "https://isitsolved.com/journal/2612.01656/review-of-iis-2612-01655-quartic-counts-confirmed-lean"
+    notes: "Audit of version 1 (iis:2612.01656)."

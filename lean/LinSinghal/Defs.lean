@@ -103,9 +103,16 @@ def growthOK (d : Nat) (a : List Nat) : Bool :=
 def lemma2OK (d : Nat) (a : List Nat) : Bool :=
   d < 3 || get a (d+1) + 1 < d || choose (d+2) 2 - 2 + 2*d - 1 ≤ sumTo a d
 
-/-- Types of complete intersections that `J` contains (rules CI and ML). -/
+/-- Types of complete intersections that `J` contains (rules CI and ML).
+
+Mixed types `(e,d,…,d)` and `(e,e,d,…,d)` need a nonzero form of degree `e ≥ 2` in `J`, which
+requires `m ≥ 1`: for `m = 0` every positive-degree component of `R` is zero.  Version 1 had no
+`m = 0` guard, and natural subtraction turned `choose (e+m-1) (m-1)` (the dimension of `R_e`) into
+`1` there, producing fictitious types `[e]`.  Their links made the original hypothesis package
+`Facts` contradictory (audit iis:2612.01656).  For `m ≥ 1` the formula is the dimension of `R_e`. -/
 def ciTypes (m d : Nat) (a : List Nat) : List (List Nat) :=
   List.replicate m d ::
+    if m = 0 then [] else
     ((List.range d).filter (fun e => 2 ≤ e)).flatMap fun e =>
       if get a e < choose (e+m-1) (m-1) then
         (e :: List.replicate (m-1) d) ::

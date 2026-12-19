@@ -9,7 +9,10 @@
    digit formula t_{N-r}, and c(L) <= N-r implies L <= H'.
 4. Attainment: for every r, an initial segment of the grid {0..d-1}^m in P^m(F_p) with t_{N-r}
    points is the exact base locus of its degree-d forms, which have dimension r (exact ranks mod p).
-5. Records the residual candidate lists for (6,2), (3,5), (4,3), which remain open.
+5. Records the residual candidate lists for (6,2), (3,5), (4,3), which this test does not exclude.
+6. Checks every corrected hypothesis of the Lean package (Facts, and VFacts for d = 2) on the monomial
+   models, and shows that with the version-1 definitions exactly one link escapes the quartic model
+   (the defect found by the audit iis:2612.01656).
 """
 import sys
 from itertools import product
@@ -81,6 +84,8 @@ def lemma2_ok(a, d):
 
 def ci_types(a, m, d):
     types = [tuple([d] * m)]
+    if m == 0:      # no forms of positive degree, so no mixed types (mirrors the Lean fix)
+        return types
     for e in range(2, d):
         full = comb(e + m - 1, m - 1)
         if g(a, e) < full:
@@ -199,6 +204,79 @@ def downset_hfs(m, d):
     hfs.discard(tuple([0] * (s + 1)))
     return hfs
 
+# ---------------------------------------------------------------- 2b. the hypotheses on monomial models
+def ci_types_v1(a, m, d):
+    """ciTypes exactly as in version 1 of the Lean code, with natural subtraction at m = 0."""
+    sub = lambda x, y: max(x - y, 0)
+    types = [tuple([d] * m)]
+    for e in range(2, d):
+        full = comb(sub(e + m, 1), sub(m, 1))
+        if g(a, e) < full:
+            types.append(tuple([e] + [d] * sub(m, 1)))
+            if m >= 2 and comb(sub(e + m, 2), sub(m, 1)) < full - g(a, e):
+                types.append(tuple([e, e] + [d] * sub(m, 2)))
+    return types
+
+def links_of(a, types):
+    out = []
+    for T in types:
+        D = ci_hf(T)
+        aa = tuple(a) + (0,) * (len(D) - len(a))
+        if aa == D:
+            continue
+        link = lambda x: tuple(D[j] - x[len(D) - 1 - j] for j in range(len(D)))
+        out.append(link(aa))
+        for t in range(len(D)):
+            tr = aa[:t + 1] + (0,) * (len(D) - t - 1)
+            if tr != aa:
+                out.append(link(tr))
+    return out
+
+def has_split(a, m, pieces):
+    """Rule V within the model: a_t = q0_t + q1_(t-1) with q0 in pieces, q1 zero or in pieces."""
+    for q1 in [()] + sorted(pieces):
+        n = max(len(a), len(q1) + 1)
+        q0 = tuple(g(a, t) - (g(q1, t - 1) if t else 0) for t in range(n))
+        if min(q0) < 0 or q0[0] != 1 or g(q0, 1) != m - 1:
+            continue
+        if any(q1[u] > g(q0, u) for u in range(len(q1))):
+            continue
+        if strip(q0) in pieces:
+            return True
+    return False
+
+def check_models(m, d, v1=False):
+    """Monomial models: sets[k] = stripped Hilbert functions of k[x_1..x_k]/J with all x_i^d in J.
+    Returns (sizes, links tested, links outside the model).  With v1=True the links are taken as in
+    version 1 (no length guard, version-1 ciTypes)."""
+    sets = {0: {(1,)}}
+    for k in range(1, m + 1):
+        sets[k] = {strip(h) for h in downset_hfs(k, d)}
+    nlinks = escaped = 0
+    for k in range(m + 1):
+        D = ci_hf(tuple([d] * k))
+        for b in sets[k]:
+            assert b[0] == 1 and g(b, 1) <= k and b in sets[g(b, 1)]              # head, vars, eff
+            assert len(b) <= len(D) and all(b[i] <= D[i] for i in range(len(b)))   # ci, ciLen
+            assert sum(b) <= d ** k                                                # len
+            assert growth_ok(b + (0,) * (len(D) - len(b)), d)                      # growth
+            assert growth_ok(b, d) and lemma2_ok(b, d) and ci_bound_ok(b, k, d)    # loc
+            if len(b) >= 2:                                                        # socle
+                top = list(b); top[-1] -= 1
+                assert strip(top) in sets[k]
+            if len(b) >= 2 or v1:                                                  # links
+                types = ci_types_v1(b, k, d) if v1 else ci_types(b, k, d)
+                for ap in links_of(b, types):
+                    ap = strip(ap)
+                    if ap:
+                        nlinks += 1
+                        escaped += ap not in sets[k]
+            if d == 2 and 2 <= k <= 5 and g(b, 1) == k and g(b, 2) <= k - 1:       # VFacts.split
+                assert has_split(b, k, sets[k - 1]), (k, b)
+    if d == 2:
+        assert all(sets[e] <= sets[min(m, 4)] for e in range(min(m, 4) + 1))       # VFacts.mono
+    return [len(sets[k]) for k in range(m + 1)], nlinks, escaped
+
 # ---------------------------------------------------------------- 3. Lin-Singhal's H'
 def tuples(s, k):
     if k == 1:
@@ -309,7 +387,14 @@ def main():
         viol = [a for a in ok if not bound_holds(a, m, d)]
         left = [strip(a) for a in viol if mc_possible(a, m, d)]
         assert all(a[1] == m for a in left)
-        print(f"({m},{d}): {len(left)} Hilbert functions, all with a_1 = {m}, not excluded by these rules (open), e.g. {left[:3]}")
+        print(f"({m},{d}): {len(left)} Hilbert functions, all with a_1 = {m}, not excluded by these rules (realizability undetermined), e.g. {left[:3]}")
+    # 6. the corrected hypotheses on monomial models, and the version-1 defect
+    for (m, d) in [(4, 2), (3, 3), (5, 2), (3, 4)]:
+        sizes, n, esc = check_models(m, d)
+        assert esc == 0
+        _, n1, esc1 = check_models(m, d, v1=True)
+        print(f"({m},{d}): monomial models {sizes} satisfy every corrected hypothesis ({n} guarded links stay in the model); "
+              f"with the version-1 definitions {esc1} of {n1} links leave it")
     print("All checks passed.")
 
 if __name__ == "__main__":

@@ -70,7 +70,7 @@ theorem sum_append_zeros (a : List Nat) (k : Nat) : (a ++ List.replicate k 0).su
   induction a with
   | nil => induction k with
     | zero => rfl
-    | succ k ih => simpa [List.replicate_succ] using ih
+    | succ k _ => simp [List.replicate_succ]
   | cons x xs ih => simp [ih]
 
 theorem length_strip_le (a : List Nat) : (strip a).length ≤ a.length := by
